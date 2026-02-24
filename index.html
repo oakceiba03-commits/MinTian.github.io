@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Min Tian — Marketing & Logistics</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f7f4;
+      --ink: #1a1714;
+      --muted: #7a756e;
+      --accent: #bb2222;
+      --line: #e2ddd7;
+      --max: 780px;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      padding: 0 1.5rem;
+    }
+
+    /* NAV */
+    nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+
+    .nav-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: end;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s forwards;
+    }
+
+    .hero-text h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: #4a4540;
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    .hero-img {
+      width: 160px;
+      height: 200px;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(20%);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--line);
+      opacity: 0;
+      animation: fadeUp 0.7s forwards;
+    }
+
+    section:nth-of-type(1) { animation-delay: 0.4s; }
+    section:nth-of-type(2) { animation-delay: 0.55s; }
+    section:nth-of-type(3) { animation-delay: 0.7s; }
+    section:nth-of-type(4) { animation-delay: 0.85s; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tag {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.82rem;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* PROJECTS */
+    .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .project-item {
+      padding: 1.5rem;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-item:hover { border-color: #c8b8a8; transform: translateY(-2px); }
+
+    .project-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-title a { text-decoration: none; color: var(--ink); }
+    .project-title a:hover { color: var(--accent); }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: #5a5550;
+      line-height: 1.7;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .contact-item { }
+
+    .contact-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+    }
+
+    .contact-value a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-value a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* EDUCATION */
+    .edu-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .edu-item { display: flex; justify-content: space-between; align-items: baseline; }
+    .edu-degree { font-size: 0.95rem; }
+    .edu-school { font-size: 0.85rem; color: var(--muted); }
+
+    /* FOOTER */
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2rem 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-img { width: 120px; height: 150px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-name">Min Tian</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Research</a>
+      <a href="#projects">Publications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-text">
+      <p class="hero-subtitle">Assistant Professor · Marketing & Logistics</p>
+      <h1>Min <em>Tian</em></h1>
+      <p class="hero-bio">
+        I study how consumers respond to marketing communications — across the entire purchase funnel — using advanced statistical and econometric methods. My work bridges advertising, e-commerce, and Bayesian modeling to surface what traditional measurement misses.
+      </p>
+    </div>
+    <img
+      class="hero-img"
+      src="https://s3.us-east-2.amazonaws.com/files.fisher.osu.edu/public/styles/profile_image_/public/profile-images/thumbnail_IMG_4828%20%281%29.jpg?VersionId=oSt064ca02xHlCQMj6xsdWAQysUI525C"
+      alt="Min Tian"
+    />
+  </div>
+
+  <section id="about">
+    <p class="section-label">Background</p>
+    <p style="font-size:1.05rem; color:#4a4540; line-height:1.85; max-width:600px;">
+      I am an assistant professor in the Department of Marketing and Logistics at the Fisher College of Business, The Ohio State University. I joined Fisher after earning my Ph.D. from the Wisconsin School of Business at the University of Wisconsin-Madison and hold an M.S. from Georgetown University.
+    </p>
+    <div class="edu-list" style="margin-top:2rem;">
+      <p class="section-label" style="margin-bottom:1rem;">Education</p>
+      <div class="edu-item">
+        <span class="edu-degree">Ph.D. · Business</span>
+        <span class="edu-school">University of Wisconsin–Madison</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-degree">M.S.</span>
+        <span class="edu-school">Georgetown University</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-label">Areas of Expertise</p>
+    <h2>Research Interests</h2>
+    <div class="skills-grid">
+      <span class="skill-tag">Advertising</span>
+      <span class="skill-tag">Applied Bayesian Modeling</span>
+      <span class="skill-tag">E-commerce</span>
+      <span class="skill-tag">Online/Offline Marketing Interaction</span>
+      <span class="skill-tag">Quantitative Marketing</span>
+      <span class="skill-tag">Consumer Behavior</span>
+      <span class="skill-tag">Econometrics</span>
+      <span class="skill-tag">Customer Purchase Funnel</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label">Selected Work</p>
+    <h2>Publications</h2>
+    <div class="projects-list">
+
+      <div class="project-item">
+        <p class="project-meta">Journal of Marketing Research · 2024</p>
+        <p class="project-title">
+          <a href="https://doi.org/10.1177/00222437231199434" target="_blank">
+            Over-the-Counter Drug Consumption: How Consumers Deviate from Label Instructions
+          </a>
+        </p>
+        <p class="project-desc">
+          With Kaufman, Shiffman & Arora. Explores how and why consumers diverge from recommended dosage instructions, with implications for regulatory communication and marketing.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <p class="project-meta">Marketing Science · 2024</p>
+        <p class="project-title">
+          <a href="https://doi.org/10.1287/mksc.2023.1453" target="_blank">
+            What Cookie-Based Advertising Effectiveness Fails to Measure
+          </a>
+        </p>
+        <p class="project-desc">
+          With Hoban & Arora. Identifies systematic gaps in cookie-based ad attribution and proposes an improved measurement framework for digital advertising effectiveness.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <p class="project-meta">Computers & Mathematics with Applications · 2008</p>
+        <p class="project-title">
+          <a href="https://www.sciencedirect.com/science/article/pii/S0898122107008322" target="_blank">
+            Solvability of Nonlocal Boundary Value Problems for ODE with a p-Laplacian
+          </a>
+        </p>
+        <p class="project-desc">
+          With Pang & Ge. Addresses theoretical solvability conditions for a class of higher-order nonlocal differential equations.
+        </p>
+      </div>
+
+      <div class="project-item" style="border-style: dashed;">
+        <p class="project-meta">Working Paper</p>
+        <p class="project-title">Cross Channel Effects and Synergies in Digital and Traditional Advertising</p>
+        <p class="project-desc">
+          With Paul Hoban and Neeraj Arora. Examines how digital and traditional advertising interact, measuring cross-channel synergies and their implications for media mix strategy.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="section-label">Get in Touch</p>
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <p class="contact-label">Email</p>
+        <p class="contact-value"><a href="mailto:tian.90@osu.edu">tian.90@osu.edu</a></p>
+      </div>
+      <div class="contact-item">
+        <p class="contact-label">CV / Resume</p>
+        <p class="contact-value"><a href="https://s3.us-east-2.amazonaws.com/files.fisher.osu.edu/public/faculty-cv/Min_CV%20%2819%29.pdf" target="_blank">Download PDF</a></p>
+      </div>
+      <div class="contact-item">
+        <p class="contact-label">Office</p>
+        <p class="contact-value">542 Fisher Hall<br/>2100 Neil Ave, Columbus OH 43210</p>
+      </div>
+      <div class="contact-item">
+        <p class="contact-label">Affiliation</p>
+        <p class="contact-value"><a href="https://fisher.osu.edu/academic-departments/marketing-logistics" target="_blank">Fisher College of Business, OSU</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Min Tian</span>
+    <span>Department of Marketing &amp; Logistics</span>
+  </footer>
+
+</body>
+</html>
